@@ -1,4 +1,4 @@
-# P7-STORE
+# P7 STORE
 /p7store
  ├─ index.html
  ├─ style.css
