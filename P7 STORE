@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P7 STORE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>P7 STORE</h1>
+  <button onclick="abrirCarrinho()">🛒</button>
+</header>
+
+<main class="produtos">
+  <div class="produto">
+    <img src="https://via.placeholder.com/300">
+    <h3>Camiseta Oversized</h3>
+    <p>R$ 79,90</p>
+    <button onclick="add('Camiseta Oversized', 79.90)">Comprar</button>
+  </div>
+
+  <div class="produto">
+    <img src="https://via.placeholder.com/300">
+    <h3>Calça Street</h3>
+    <p>R$ 149,90</p>
+    <button onclick="add('Calça Street', 149.90)">Comprar</button>
+  </div>
+</main>
+
+<div class="carrinho" id="carrinho">
+  <h2>Carrinho</h2>
+  <ul id="lista"></ul>
+  <p>Total: R$ <span id="total">0.00</span></p>
+
+  <button onclick="pagarPix()">Pagar com Pix</button>
+  <button class="fechar" onclick="fecharCarrinho()">Fechar</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Arial', sans-serif;
+}
+
+body {
+  background: #0f0f0f;
+  color: white;
+}
+
+header {
+  background: black;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.produtos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 15px;
+  padding: 15px;
+}
+
+.produto {
+  background: #1a1a1a;
+  padding: 10px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.produto img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+button {
+  background: white;
+  color: black;
+  border: none;
+  padding: 10px;
+  width: 100%;
+  margin-top: 10px;
+  font-weight: bold;
+  border-radius: 5px;
+}
+
+.carrinho {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #111;
+  padding: 20px;
+  border-radius: 20px 20px 0 0;
+}
+
+.fechar {
+  background: #444;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Arial', sans-serif;
+}
+
+body {
+  background: #0f0f0f;
+  color: white;
+}
+
+header {
+  background: black;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.produtos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 15px;
+  padding: 15px;
+}
+
+.produto {
+  background: #1a1a1a;
+  padding: 10px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.produto img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+button {
+  background: white;
+  color: black;
+  border: none;
+  padding: 10px;
+  width: 100%;
+  margin-top: 10px;
+  font-weight: bold;
+  border-radius: 5px;
+}
+
+.carrinho {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #111;
+  padding: 20px;
+  border-radius: 20px 20px 0 0;
+}
+
+.fechar {
+  background: #444;
+}
+
+let carrinho = [];
+let total = 0;
+
+function add(nome, preco) {
+  carrinho.push({ nome, preco });
+  total += preco;
+  atualizar();
+}
+
+function atualizar() {
+  let lista = document.getElementById("lista");
+  lista.innerHTML = "";
+  carrinho.forEach(item => {
+    let li = document.createElement("li");
+    li.textContent = `${item.nome} - R$ ${item.preco.toFixed(2)}`;
+    lista.appendChild(li);
+  });
+  document.getElementById("total").textContent = total.toFixed(2);
+}
+
+function abrirCarrinho() {
+  document.getElementById("carrinho").style.display = "block";
+}
+
+function fecharCarrinho() {
+  document.getElementById("carrinho").style.display = "none";
+}
+
+/* PIX AUTOMÁTICO (MERCADO PAGO) */
+function pagarPix() {
+  alert("Aqui entra a integração com Mercado Pago Pix");
+}
